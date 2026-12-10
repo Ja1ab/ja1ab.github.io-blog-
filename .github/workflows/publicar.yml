@@ -1,0 +1,60 @@
+name: Publicar blog
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  construir:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Configurar Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Generar índice y sitio
+        env:
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          BASE_URL: ${{ steps.pages.outputs.base_url }}
+        run: python3 tools/build.py --out _site --base-path "$BASE_PATH" --base-url "$BASE_URL"
+
+      - name: Quitar metadatos (EXIF/GPS) de las imágenes publicadas
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libimage-exiftool-perl > /dev/null
+          if exiftool -r -if '$GPSLatitude' -p '$Directory/$FileName' assets/img 2>/dev/null | grep -q .; then
+            echo "::warning::Hay fotos con ubicación GPS en el repositorio. Ejecuta 'bash tools/limpiar-fotos.sh' y vuelve a subirlas."
+          fi
+          exiftool -overwrite_original -all= -tagsfromfile @ -Orientation -r \
+            -ext jpg -ext jpeg -ext png -ext webp -ext heic -ext tif -ext tiff _site/assets/img || true
+
+      - name: Subir sitio
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  desplegar:
+    needs: construir
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Desplegar en GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
