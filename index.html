@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="oscuro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Seguridad: solo se carga contenido del propio sitio. Sin scripts externos ni inline. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https: data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0a0e13">
+  <title>Jaiab — notas de ciberseguridad</title>
+  <meta name="description" content="Blog personal de Jaiab: notas, apuntes de estudio, recomendaciones de ciberseguridad y reflexiones.">
+  <meta property="og:title" content="Jaiab — notas de ciberseguridad">
+  <meta property="og:description" content="Notas, apuntes de estudio, recomendaciones de ciberseguridad y reflexiones.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Jaiab — RSS" href="feed.xml">
+  <link rel="preload" href="assets/fonts/jbmono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/theme.js"></script>
+  <script src="assets/js/markdown.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+</head>
+<body>
+  <button class="skip" id="skip" type="button">Saltar al contenido</button>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <div class="window">
+    <header class="titlebar">
+      <div class="dots" aria-hidden="true"><span></span><span></span><span></span></div>
+      <a class="brand" href="#/" aria-label="Inicio">
+        <span class="p-user">jaiab</span><span class="p-at">@</span><span class="p-host">blog</span><span class="p-sep">:</span><span class="p-path" id="titlePath">~</span>
+      </a>
+      <div class="titlebar-actions">
+        <button class="icon-btn" id="btnSearch" type="button" title="Buscar ( / )" aria-label="Buscar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+        </button>
+        <button class="icon-btn" id="btnTheme" type="button" title="Cambiar tema" aria-label="Cambiar tema">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
+        </button>
+        <button class="icon-btn" id="btnTerm" type="button" title="Abrir consola ( Ctrl + K )" aria-label="Abrir consola" aria-controls="console" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8l4 4-4 4"/><path d="M12 17h7"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <nav class="tabs" aria-label="Secciones">
+      <a href="#/" data-nav="inicio"><span class="tab-ico">~</span>inicio</a>
+      <a href="#/blog" data-nav="blog"><span class="tab-ico">/</span>blog</a>
+      <a href="#/apuntes" data-nav="apuntes"><span class="tab-ico">/</span>apuntes</a>
+      <a href="#/galeria" data-nav="galeria"><span class="tab-ico">/</span>galería</a>
+      <a href="#/sobre-mi" data-nav="sobre-mi"><span class="tab-ico">/</span>sobre-mí</a>
+    </nav>
+
+    <main id="main" tabindex="-1" aria-live="polite">
+      <div class="boot" id="boot">
+        <p><span class="ok">[ OK ]</span> Iniciando sistema…</p>
+        <noscript><p class="warn">Este blog necesita JavaScript activado para mostrar el contenido.</p></noscript>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <span id="footerText">© Jaiab</span>
+      <span class="footer-sep">·</span>
+      <a href="feed.xml">rss</a>
+      <span class="footer-sep">·</span>
+      <button class="link-btn" id="footerTerm" type="button">pulsa <kbd>Ctrl</kbd>+<kbd>K</kbd> para abrir la consola</button>
+    </footer>
+  </div>
+
+  <!-- Consola interactiva -->
+  <section class="console" id="console" aria-label="Consola interactiva" hidden>
+    <div class="console-head">
+      <span class="console-title">bash — jaiab@blog</span>
+      <button class="icon-btn small" id="consoleClose" type="button" aria-label="Cerrar consola">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="console-body" id="consoleOut" role="log" aria-live="polite"></div>
+    <form class="console-input" id="consoleForm" autocomplete="off">
+      <label for="consoleIn" class="console-prompt"><span class="p-user">jaiab</span><span class="p-at">@</span><span class="p-host">blog</span><span class="p-sep">:</span><span class="p-path" id="consolePath">~</span><span class="p-dollar">$</span></label>
+      <input id="consoleIn" type="text" spellcheck="false" autocapitalize="off" autocomplete="off" maxlength="200" aria-label="Escribe un comando">
+    </form>
+  </section>
+
+  <!-- Buscador -->
+  <div class="search-modal" id="searchModal" hidden>
+    <div class="search-box" role="dialog" aria-modal="true" aria-label="Buscar en el blog">
+      <div class="search-row">
+        <span class="search-prompt">grep -ri</span>
+        <input id="searchIn" type="search" placeholder="buscar notas, apuntes, etiquetas…" maxlength="100" spellcheck="false" autocomplete="off">
+        <kbd>Esc</kbd>
+      </div>
+      <ul class="search-results" id="searchResults"></ul>
+    </div>
+  </div>
+
+  <!-- Visor de imágenes -->
+  <div class="lightbox" id="lightbox" hidden>
+    <figure class="lb-figure" role="dialog" aria-modal="true" aria-label="Imagen ampliada">
+      <img id="lbImg" alt="">
+      <figcaption id="lbCap"></figcaption>
+    </figure>
+    <button class="icon-btn lb-btn lb-close" id="lbClose" type="button" aria-label="Cerrar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <button class="icon-btn lb-btn lb-prev" id="lbPrev" type="button" aria-label="Anterior">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <button class="icon-btn lb-btn lb-next" id="lbNext" type="button" aria-label="Siguiente">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<svg width="900" height="420" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" font-family="monospace" font-size="17">
+  <rect width="900" height="420" fill="#080b10"/>
+  <rect x="30" y="30" width="840" height="360" rx="12" fill="#0d131a" stroke="#283544" stroke-width="2"/>
+  <rect x="30" y="30" width="840" height="40" rx="12" fill="#121a23"/><rect x="30" y="58" width="840" height="12" fill="#121a23"/>
+  <circle cx="56" cy="50" r="6" fill="#ff5f57"/><circle cx="78" cy="50" r="6" fill="#febc2e"/><circle cx="100" cy="50" r="6" fill="#28c840"/>
+  <text x="450" y="55" text-anchor="middle" fill="#8593a3" font-size="14">exiftool — jaiab@blog</text>
+  <g fill="#cdd6e0">
+    <text x="60" y="110"><tspan fill="#7ee2a8">$ </tspan>exiftool foto.jpg | grep GPS</text>
+    <text x="60" y="140" fill="#f0797f">GPS Latitude      : 51 deg 30' 0.00" N</text>
+    <text x="60" y="166" fill="#f0797f">GPS Longitude     : 0 deg 7' 0.00" W</text>
+    <text x="60" y="206"><tspan fill="#7ee2a8">$ </tspan>exiftool -all= -overwrite_original foto.jpg</text>
+    <text x="60" y="236" fill="#8593a3">    1 image files updated</text>
+    <text x="60" y="276"><tspan fill="#7ee2a8">$ </tspan>exiftool foto.jpg | grep GPS</text>
+    <text x="60" y="306" fill="#7ee2a8">✓ sin datos de ubicación</text>
+    <text x="60" y="346"><tspan fill="#7ee2a8">$ </tspan></text>
+    <rect x="82" y="333" width="10" height="18" fill="#7ee2a8"/>
+  </g>
+</svg>

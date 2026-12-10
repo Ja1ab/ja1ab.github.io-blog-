@@ -1,0 +1,35 @@
+<svg width="1200" height="600" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" font-family="monospace">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#101824"/><stop offset="1" stop-color="#070a0f"/></linearGradient>
+    <linearGradient id="desk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2118"/><stop offset="1" stop-color="#17120d"/></linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".45" r=".5"><stop offset="0" stop-color="#7ee2a8" stop-opacity=".18"/><stop offset="1" stop-color="#7ee2a8" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1200" height="600" fill="url(#bg)"/>
+  <rect x="80" y="60" width="180" height="230" rx="6" fill="#0c1219" stroke="#1d2733" stroke-width="3"/>
+  <path d="M80 175h180M170 60v230" stroke="#1d2733" stroke-width="3"/>
+  <circle cx="600" cy="260" r="330" fill="url(#glow)"/>
+  <rect x="330" y="80" width="540" height="330" rx="16" fill="#0a0f15" stroke="#283544" stroke-width="6"/>
+  <rect x="352" y="102" width="496" height="286" rx="6" fill="#080b10"/>
+  <circle cx="372" cy="120" r="5" fill="#ff5f57"/><circle cx="390" cy="120" r="5" fill="#febc2e"/><circle cx="408" cy="120" r="5" fill="#28c840"/>
+  <g font-size="15" fill="#cdd6e0">
+    <text x="372" y="160"><tspan fill="#7ee2a8">jaiab@blog</tspan><tspan fill="#56636f">:</tspan><tspan fill="#c4a7ff">~</tspan><tspan fill="#8593a3">$ </tspan>whoami</text>
+    <text x="372" y="186" fill="#8593a3">estudiante · ciberseguridad</text>
+    <text x="372" y="218"><tspan fill="#7ee2a8">jaiab@blog</tspan><tspan fill="#56636f">:</tspan><tspan fill="#c4a7ff">~</tspan><tspan fill="#8593a3">$ </tspan>ss -tulpn</text>
+    <text x="372" y="244" fill="#78c6f0">tcp  LISTEN  127.0.0.1:8000</text>
+    <text x="372" y="276"><tspan fill="#7ee2a8">jaiab@blog</tspan><tspan fill="#56636f">:</tspan><tspan fill="#c4a7ff">~</tspan><tspan fill="#8593a3">$ </tspan>sudo apt upgrade</text>
+    <text x="372" y="302" fill="#e9c46a">[ OK ] sistema actualizado</text>
+    <text x="372" y="334"><tspan fill="#7ee2a8">jaiab@blog</tspan><tspan fill="#56636f">:</tspan><tspan fill="#c4a7ff">~</tspan><tspan fill="#8593a3">$ </tspan></text>
+    <rect x="540" y="321" width="10" height="17" fill="#7ee2a8"/>
+  </g>
+  <path d="M560 410h80l20 70h-120z" fill="#1a222c"/>
+  <rect x="470" y="478" width="260" height="12" rx="6" fill="#1a222c"/>
+  <rect x="0" y="488" width="1200" height="112" fill="url(#desk)"/>
+  <rect x="380" y="505" width="440" height="50" rx="8" fill="#141b24" stroke="#283544" stroke-width="2"/>
+  <g fill="#283544"><rect x="395" y="516" width="410" height="8" rx="2"/><rect x="395" y="530" width="410" height="8" rx="2"/><rect x="450" y="544" width="300" height="6" rx="2"/></g>
+  <ellipse cx="960" cy="500" rx="52" ry="12" fill="#0d0a07"/>
+  <path d="M915 430h90l-10 70h-70z" fill="#d8d2c4"/>
+  <path d="M1005 445c30 0 30 40 0 40" fill="none" stroke="#d8d2c4" stroke-width="9"/>
+  <ellipse cx="960" cy="432" rx="45" ry="8" fill="#5a3a22"/>
+  <path d="M940 410c-8-14 8-20 0-34M962 412c-8-14 8-20 0-34M984 410c-8-14 8-20 0-34" fill="none" stroke="#cdd6e0" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>
+  <g transform="translate(150 455)"><rect x="-38" y="0" width="76" height="40" rx="6" fill="#3b2e19"/><path d="M0 0c-30-40-10-80 0-100M0 0c25-30 35-60 20-90M0 0c-40-20-55-50-50-75" fill="none" stroke="#3f8f63" stroke-width="7" stroke-linecap="round"/></g>
+</svg>

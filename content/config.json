@@ -1,0 +1,31 @@
+{
+  "nombre": "Jaiab",
+  "titulo": "Jaiab — notas de ciberseguridad",
+  "lema": "Notas, apuntes y reflexiones sobre ciberseguridad.",
+  "bio": "Estudiante y entusiasta de la ciberseguridad. Aquí comparto lo que voy aprendiendo: notas técnicas, apuntes de estudio, recomendaciones para protegerte en internet y algunas reflexiones.",
+  "url": "",
+  "enlaces": [
+    { "nombre": "GitHub", "url": "https://github.com/TU-USUARIO" }
+  ],
+  "materias": {
+    "redes": { "nombre": "Redes", "descripcion": "Fundamentos de redes: modelos, protocolos y puertos." },
+    "ciberseguridad": { "nombre": "Ciberseguridad", "descripcion": "Conceptos base de seguridad de la información." },
+    "programacion": { "nombre": "Programación", "descripcion": "Apuntes de programación (C++, Python)." }
+  },
+  "tips": [
+    "Usa un gestor de contraseñas y una contraseña distinta para cada cuenta.",
+    "Activa la verificación en dos pasos (2FA) en tu correo, redes sociales y banco. Mejor con app autenticadora que con SMS.",
+    "Antes de hacer clic en un enlace, pasa el cursor por encima y revisa a dónde lleva realmente.",
+    "Ningún banco ni servicio serio te pedirá tu contraseña o código de verificación por mensaje o llamada.",
+    "Actualiza tu sistema y tus aplicaciones: la mayoría de ataques aprovechan fallos ya corregidos.",
+    "Antes de publicar una foto, borra sus metadatos: pueden revelar tu ubicación exacta.",
+    "Evita conectarte a redes WiFi públicas sin protección para entrar a tu banco o correo.",
+    "Haz copias de seguridad siguiendo la regla 3-2-1: 3 copias, 2 medios distintos, 1 fuera de casa.",
+    "Revisa qué permisos tienen las apps de tu celular. Una linterna no necesita tus contactos.",
+    "Si un mensaje te mete prisa o miedo («tu cuenta será bloqueada hoy»), probablemente es phishing.",
+    "Nunca subas claves, tokens ni archivos .env a un repositorio público.",
+    "Bloquea tu computadora cuando te alejes, aunque sea un minuto (Win + L / Super + L).",
+    "Desconfía de los USB que encuentres: pueden contener malware que se ejecuta al conectarlos.",
+    "Comprueba si tu correo apareció en una filtración en haveibeenpwned.com."
+  ]
+}
