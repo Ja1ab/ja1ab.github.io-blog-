@@ -326,7 +326,7 @@
     const leidos = new Set(store.get("leidos", []));
     const hasToc = toc.length >= 3;
 
-    const tools = ['<button class="btn" type="button" data-action="copy-link">⧉ copiar enlace</button>'];
+    const tools = [];
     if (isAp) {
       tools.push('<button class="btn" type="button" data-action="studied" aria-pressed="' + leidos.has(e.slug) + '">' + (leidos.has(e.slug) ? "✓ estudiado" : "○ marcar como estudiado") + "</button>");
       tools.push('<button class="btn" type="button" data-action="answers">⇕ mostrar respuestas</button>');
@@ -338,8 +338,8 @@
       '<div class="article-wrap' + (hasToc ? " has-toc" : "") + '"><article>' +
         '<div class="crumb">' + promptHtml(dir, "cat " + e.slug + ".md").replace(/^<p class="cmd">|<\/p>$/g, "") + "</div>" +
         '<h1 class="article-title">' + E(e.titulo) + "</h1>" +
-        '<div class="article-meta"><span class="perm">-rw-r--r--</span>' + badge(e) + "<span>" + E(fecha(e.fecha)) + "</span><span>" + e.minutos + " min de lectura</span>" + tagsHtml(e.etiquetas, true) + "</div>" +
-        '<div class="article-tools">' + tools.join("") + "</div>" +
+        '<div class="article-meta"><span>' + E(fecha(e.fecha)) + "</span></div>" +
+        (tools.length ? '<div class="article-tools">' + tools.join("") + "</div>" : "") +
         (e.portada ? '<figure class="article-cover"><img src="' + A(e.portada) + '" alt="' + A(e.titulo) + '" decoding="async"></figure>' : "") +
         '<div class="prose" id="prose">' + html + "</div>" +
         '<nav class="pager" aria-label="Más publicaciones">' +
