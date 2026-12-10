@@ -2,10 +2,11 @@
   "nombre": "Jaiab",
   "titulo": "Jaiab — notas de ciberseguridad",
   "lema": "Notas, apuntes y reflexiones sobre ciberseguridad.",
-  "bio": "Estudiante y entusiasta de la ciberseguridad. Aquí comparto lo que voy aprendiendo: notas técnicas, apuntes de estudio, recomendaciones para protegerte en internet y algunas reflexiones.",
+  "bio": "Soy estudiante de Ing.Ciberseguridad. Tengo conocimientos de redes informáticas y Linux, y programo en Python y C++",
   "url": "",
   "enlaces": [
-    { "nombre": "GitHub", "url": "https://github.com/TU-USUARIO" }
+    { "nombre": "GitHub", "url": "https://github.com/ja1ab" }
+    { "nombre": "linkedin", "url": "https://www.linkedin.com/in/joaquin-arley-ismael-arroyo-bautista-67870a2b4/" }
   ],
   "materias": {
     "redes": { "nombre": "Redes", "descripcion": "Fundamentos de redes: modelos, protocolos y puertos." },
