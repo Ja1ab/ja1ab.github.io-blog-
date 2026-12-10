@@ -25,4 +25,4 @@ Si en algún momento sentimos que necesitamos volver a las manos de nuestro padr
 
 Nuestro padre no nos va a dar las espaldas, pero algo que tenemos que tener en cuenta es el arrepentimiento que puede tener. Cuando usted fue un niño en algún punto de su vida cometió un error y tuvo que sentirse culpable, llorar y pedir perdón. Lo mismo desea nuestro Padre, aceptar que nosotros tuvimos culpa y pedir perdón de nuestros errores.
 
-**Tu persona que lee esto, nunca dejes de luchar por el perdón de alguien que amas como un padre **
+> Tu persona que lee esto, nunca dejes de luchar por el perdón de alguien que amas como un padre 
